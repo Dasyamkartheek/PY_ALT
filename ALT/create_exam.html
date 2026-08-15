@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PyExam Pro - Create New Exam</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#380d00",
+                        "primary-container": "#1e40af",
+                        "surface-bright": "#f8f9fb",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-primary-container": "#a8b8ff",
+                        "on-surface-variant": "#444653",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e1e2e4",
+                        "surface": "#f8f9fb",
+                        "surface-container": "#edeef0",
+                        "primary": "#00288e",
+                        "inverse-on-surface": "#f0f1f3",
+                        "tertiary-container": "#872d00",
+                        "surface-tint": "#3755c3",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-background": "#191c1e",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "inverse-surface": "#2e3132",
+                        "secondary": "#0058be",
+                        "surface-dim": "#d9dadc",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001a42",
+                        "outline-variant": "#c4c5d5",
+                        "secondary-container": "#2170e4",
+                        "tertiary": "#611e00",
+                        "background": "#f8f9fb",
+                        "on-primary-fixed-variant": "#173bab",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "outline": "#757684",
+                        "inverse-primary": "#b8c4ff",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed": "#001453",
+                        "on-tertiary-container": "#ffa583",
+                        "on-secondary-fixed-variant": "#004395",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b8c4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "md": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F3F4F6; color: #191c1e; }
+        .input-field {
+            @apply w-full bg-white border border-outline-variant rounded px-sm py-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 font-body-sm text-body-sm;
+        }
+        .btn-primary {
+            @apply bg-primary-container text-on-primary-container rounded px-md py-sm font-label-caps text-label-caps hover:bg-primary hover:text-white transition-colors duration-200;
+        }
+        .btn-secondary {
+            @apply bg-transparent border border-primary text-primary rounded px-md py-sm font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200;
+        }
+        .card {
+            @apply bg-white shadow-sm rounded-lg border border-surface-variant p-md;
+        }
+        .step-indicator {
+            @apply flex items-center gap-sm text-on-surface-variant font-label-caps text-label-caps;
+        }
+        .step-active {
+            @apply text-primary font-bold;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-surface-container-low min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-surface-variant flex justify-between items-center px-gutter w-full h-16 sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">ALT-F5</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<img alt="Professor Profile" class="w-10 h-10 rounded-full border border-surface-variant object-cover" data-alt="A small, circular avatar portrait of an academic professional in a light, minimalist modern corporate style, conveying trust and institutional authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8OekrIWOKF6Q6W7E-kFyc_6MEmm76mhONKGQZfsrhqpV3kuBuadV_gDFf92bQEqBXE3uqWZVoQY1iCDaZXKWSk2ejJ-bTQMaYNKhd_gxpjasSlgK0QVzsYSbYNAxpgTLpVfUwfKZlA7IEkr_NiJ_4SiujLtxbeuqo-iaOOn3unYe16vqOJfC8lpX1CcN3Slf28dzftX20U4mSkWN4Bm2Zje1dKYoXRivAfMPK8kU2QL5lrdqaXaFX3w"/>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest border-r border-surface-variant h-full w-64 flex flex-col py-md px-sm shadow-sm shrink-0 hidden md:flex">
+<div class="mb-lg px-sm">
+<div class="flex items-center gap-sm mb-xs">
+<img alt="University Crest" class="w-8 h-8 rounded" data-alt="A clean, minimalist university crest logo rendered in modern flat design, using deep blue and subtle grey tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0s4PbJny_fozanot-1sAYz-YuqLM0_Kw5BGNPH4vfTRAY6eZwoCFUWLjNyZMByYkAzn9MTWFZAfWYsceGKwv-AA9-O274tKkiFTRKTxioFM2fWrS7MlH9wH6-4VszDIV-EmlsqLJC8MCcAXuNPJKwQ-JkaP3HBOCwHXJJDnZpiDCRhgUaxhaDZ7IvP_uzdvV7rg8pAExCmLt7u5JKKCfd2C0EOPxS40a0bnMpvolbFFDiq-MuvH8RZQ"/>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary leading-tight" onclick="window.location.href='dashboard.html'" style="; cursor: pointer;">ALT-F5</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Academic Precision</div>
+</div>
+</div>
+</div>
+<button class="btn-primary w-full mb-lg flex justify-center items-center gap-xs" onclick="window.location.href='create_exam.html'">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Create New Exam
+            </button>
+<div class="flex flex-col gap-xs flex-1">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-md px-sm py-sm rounded" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="text-primary font-bold border-r-4 border-primary bg-primary-container/10 flex items-center gap-md px-sm py-sm rounded" href="live_exam_monitoring.html">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+<span class="font-body-sm text-body-sm">Active Exams</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-md px-sm py-sm rounded" href="assign_exams.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-sm text-body-sm">Student Directory</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-md px-sm py-sm rounded" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-sm text-body-sm">Gradebook</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-md px-sm py-sm rounded" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-body-sm text-body-sm">Question Bank</span>
+</a>
+</div>
+<div class="mt-auto pt-lg border-t border-surface-variant flex flex-col gap-xs">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-md px-sm py-sm rounded" href="index.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 flex items-center gap-md px-sm py-sm rounded" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-lg md:p-2xl flex flex-col items-center">
+<div class="w-full max-w-4xl">
+<!-- Header & Progress -->
+<div class="mb-xl flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-xs">Create New Exam</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configure exam details, questions, and security settings.</p>
+</div>
+<div class="flex gap-md">
+<button class="btn-secondary">Save Draft</button>
+<button class="btn-primary">Publish Exam</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column (Steps/Navigation) -->
+<div class="lg:col-span-3">
+<div class="card sticky top-lg">
+<div class="flex flex-col gap-md">
+<div class="step-indicator step-active">
+<span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-label-caps text-[10px]">1</span>
+<span class="">Basic Details</span>
+</div>
+<div class="w-0.5 h-4 bg-outline-variant ml-3"></div>
+<div class="step-indicator">
+<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center font-label-caps text-[10px]">2</span>
+<span class="">Question Config</span>
+</div>
+<div class="w-0.5 h-4 bg-outline-variant ml-3"></div>
+<div class="step-indicator">
+<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center font-label-caps text-[10px]">3</span>
+<span class="">Test Cases</span>
+</div>
+<div class="w-0.5 h-4 bg-outline-variant ml-3"></div>
+<div class="step-indicator">
+<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center font-label-caps text-[10px]">4</span>
+<span class="">Security Settings</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Form Content) -->
+<div class="lg:col-span-9 flex flex-col gap-lg">
+<!-- Step 1: Basic Details -->
+<div class="card flex flex-col gap-md border-l-4 border-l-primary">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-sm">Step 1: Basic Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Exam Title</label>
+<input class="input-field" placeholder="e.g. Midterm: Data Structures" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Department</label>
+<select class="input-field">
+<option>Computer Science</option>
+<option>Mathematics</option>
+<option>Engineering</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Date &amp; Time</label>
+<input class="input-field" type="datetime-local"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Duration (Minutes)</label>
+<input class="input-field" placeholder="120" type="number"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

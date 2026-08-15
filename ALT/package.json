@@ -1,0 +1,11 @@
+{
+  "name": "alt-f5-exam-portal",
+  "version": "1.0.0",
+  "description": "ALT-F5 Academic Precision - Coding Exam Portal UI Prototype",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx browser-sync start --server --files \"*.html, *.css, *.js\" --port 3000",
+    "dev": "npx browser-sync start --server --files \"*.html, *.css, *.js\" --port 3000"
+  },
+  "dependencies": {}
+}

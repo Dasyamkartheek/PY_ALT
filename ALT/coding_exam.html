@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coding Exam Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-primary-container": "#a8b8ff",
+                        "surface-tint": "#3755c3",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c4c5d5",
+                        "on-primary-fixed": "#001453",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "on-primary-fixed-variant": "#173bab",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface": "#f8f9fb",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-variant": "#e1e2e4",
+                        "inverse-primary": "#b8c4ff",
+                        "primary": "#00288e",
+                        "surface-container": "#edeef0",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2e3132",
+                        "background": "#f8f9fb",
+                        "on-secondary-fixed": "#001a42",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "primary-fixed": "#dde1ff",
+                        "primary-container": "#1e40af",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#611e00",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#0058be",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-surface-variant": "#444653",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-dim": "#d9dadc",
+                        "surface-bright": "#f8f9fb",
+                        "on-tertiary-container": "#ffa583",
+                        "tertiary-container": "#872d00",
+                        "secondary-container": "#2170e4",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#757684",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-high": "#e7e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "container-max": "1280px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface h-screen flex flex-col overflow-hidden font-body-md text-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">ALT-F5</span>
+<div class="h-6 w-px bg-outline-variant mx-sm hidden md:block"></div>
+<span class="hidden md:inline font-headline-sm text-headline-sm text-on-surface-variant">CS101: Data Structures - Midterm</span>
+</div>
+<div class="flex items-center gap-xl">
+<div class="hidden md:flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">person</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Alex Smith (2021CS042)</span>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-high px-sm py-xs rounded">
+<span class="material-symbols-outlined text-error">timer</span>
+<span class="font-bold text-error animate-pulse">04:59</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-high p-xs rounded transition-colors" title="Fullscreen">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+<div class="hidden md:flex items-center gap-xs bg-secondary-fixed px-sm py-xs rounded-full border border-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px] text-on-secondary-fixed">shield</span>
+<span class="font-label-caps text-label-caps text-on-secondary-fixed">Protected</span>
+</div>
+<button class="bg-primary text-on-primary px-md py-sm rounded hover:bg-primary-container transition-colors font-bold scale-95 active:scale-90 transition-transform" onclick="window.location.href='index.html'">
+                    Submit Exam
+                </button>
+</div>
+</div>
+</header>
+<!-- SideNavBar & Main Content Wrapper -->
+<div class="flex flex-1 pt-16 h-full">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col fixed left-0 top-16 bottom-0 z-40 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline w-20 md:w-64">
+<div class="p-md border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm font-black text-primary">Exam Progress</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">1 of 10 Questions</p>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant h-xs rounded-full mt-sm overflow-hidden">
+<div class="bg-primary h-full w-[10%] rounded-full"></div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-sm px-sm flex flex-col gap-xs">
+<!-- Active Nav Item based on intent (Problem 1) -->
+<a class="flex items-center gap-sm p-sm bg-secondary-container text-on-secondary-container font-bold rounded-lg hover:bg-surface-container-highest transition-all group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:text-primary-container">description</span>
+<span class="font-body-sm text-body-sm flex-1 hidden md:block">Q1. Reverse a String</span>
+<span class="material-symbols-outlined text-[16px] hidden md:block">chevron_right</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<span class="font-body-sm text-body-sm hidden md:block">Q2. Linked List Cycle</span>
+</a>
+<a class="flex items-center gap-sm p-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<span class="font-body-sm text-body-sm hidden md:block">Q3. Binary Search Tree</span>
+</a>
+</nav>
+<div class="p-sm border-t border-outline-variant mt-auto">
+<button class="w-full flex items-center justify-center gap-sm p-sm text-error hover:bg-error-container transition-colors rounded">
+<span class="material-symbols-outlined">flag</span>
+<span class="font-label-caps text-label-caps hidden md:block">Flag Question</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col md:ml-64 ml-0 h-full overflow-hidden bg-background">
+<div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+<!-- Left Pane: Problem Description -->
+<section class="flex-1 lg:w-1/2 flex flex-col overflow-y-auto bg-surface-container-lowest border-r border-outline-variant">
+<div class="p-lg flex flex-col gap-lg">
+<div>
+<div class="flex items-center gap-sm mb-sm">
+<span class="bg-surface-container px-sm py-xs rounded font-label-caps text-label-caps text-on-surface-variant">Easy</span>
+<span class="bg-surface-container px-sm py-xs rounded font-label-caps text-label-caps text-on-surface-variant">String Manipulation</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-md">Reverse a String</h1>
+<div class="prose prose-sm max-w-none text-on-surface-variant font-body-lg text-body-lg">
+<p class="">Write a function that reverses a string. The input string is given as an array of characters <code>s</code>.</p>
+<p class="mt-sm">You must do this by modifying the input array <strong class="text-on-surface">in-place</strong> with <code>O(1)</code> extra memory.</p>
+</div>
+</div>
+<div class="bg-surface rounded-lg p-md border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)]">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Example 1:</h3>
+<div class="bg-surface-container-low p-sm rounded font-code-md text-code-md text-on-surface-variant">
+<strong>Input:</strong> s = ["h","e","l","l","o"]<br/>
+<strong>Output:</strong> ["o","l","l","e","h"]
+                            </div>
+</div>
+<div class="bg-surface rounded-lg p-md border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)]">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Example 2:</h3>
+<div class="bg-surface-container-low p-sm rounded font-code-md text-code-md text-on-surface-variant">
+<strong>Input:</strong> s = ["H","a","n","n","a","h"]<br/>
+<strong>Output:</strong> ["h","a","n","n","a","H"]
+                            </div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Constraints:</h3>
+<ul class="list-disc pl-md font-body-md text-body-md text-on-surface-variant space-y-xs">
+<li class=""><code>1 &lt;= s.length &lt;= 10^5</code></li>
+<li class=""><code>s[i]</code> is a printable ascii character.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Right Pane: Code Editor -->
+<section class="flex-1 lg:w-1/2 flex flex-col bg-[#0F172A] relative">
+<!-- Editor Header -->
+<div class="flex items-center justify-between px-md py-sm bg-[#1e293b] border-b border-[#334155]">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline-variant text-[18px]">code</span>
+<span class="font-body-sm text-body-sm text-surface-variant">solution.py</span>
+</div>
+<div class="flex gap-sm">
+<button class="text-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+<button class="text-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Editor Area (Simulated Monaco) -->
+<div class="flex-1 overflow-y-auto font-code-md text-code-md text-surface-container-highest p-md leading-relaxed selection:bg-[#1E40AF]">
+<div class="flex">
+<div class="w-8 text-[#64748b] text-right pr-sm select-none">1</div>
+<div class="pl-sm"><span class="text-[#c678dd]">class</span> <span class="text-[#e5c07b]">Solution</span>:</div>
+</div>
+<div class="flex bg-[#1E293B] shadow-[inset_4px_0_0_0_#1E40AF]"> <!-- Active Line -->
+<div class="w-8 text-[#94a3b8] text-right pr-sm select-none">2</div>
+<div class="pl-sm pl-[2ch]"><span class="text-[#c678dd]">def</span> <span class="text-[#61afef]">reverseString</span>(<span class="text-[#e06c75]">self</span>, <span class="text-[#e06c75]">s</span>: <span class="text-[#56b6c2]">List</span>[<span class="text-[#56b6c2]">str</span>]) -&gt; <span class="text-[#56b6c2]">None</span>:</div>
+</div>
+<div class="flex">
+<div class="w-8 text-[#64748b] text-right pr-sm select-none">3</div>
+<div class="pl-sm pl-[4ch]"><span class="text-[#98c379]">"""</span></div>
+</div>
+<div class="flex">
+<div class="w-8 text-[#64748b] text-right pr-sm select-none">4</div>
+<div class="pl-sm pl-[4ch]"><span class="text-[#98c379]">Do not return anything, modify s in-place instead.</span></div>
+</div>
+<div class="flex">
+<div class="w-8 text-[#64748b] text-right pr-sm select-none">5</div>
+<div class="pl-sm pl-[4ch]"><span class="text-[#98c379]">"""</span></div>
+</div>
+<div class="flex">
+<div class="w-8 text-[#64748b] text-right pr-sm select-none">6</div>
+<div class="pl-sm pl-[4ch]"><span class="text-[#7f848e] italic"># Write your code here</span></div>
+</div>
+<div class="flex">
+<div class="w-8 text-[#64748b] text-right pr-sm select-none">7</div>
+<div class="pl-sm pl-[4ch]">pass<span class="w-[8px] h-[18px] bg-white inline-block align-middle ml-[1px] animate-pulse"></span></div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Action Bar -->
+<footer class="bg-surface border-t border-outline-variant p-md flex items-center justify-between shadow-[0_-1px_3px_0_rgba(0,0,0,0.05)] z-10">
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline-variant rounded bg-surface hover:bg-surface-container-low text-on-surface transition-colors flex items-center gap-xs font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                        Previous
+                    </button>
+<button class="px-md py-sm border border-outline-variant rounded bg-surface hover:bg-surface-container-low text-on-surface transition-colors flex items-center gap-xs font-label-caps text-label-caps">
+                        Next
+                        <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="flex gap-md">
+<button class="px-md py-sm border border-primary text-primary rounded bg-transparent hover:bg-secondary-fixed transition-colors flex items-center gap-xs font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                        Run Code
+                    </button>
+<button class="px-lg py-sm bg-primary text-on-primary rounded hover:bg-primary-container transition-colors font-bold shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_0_rgba(0,0,0,0.06)]" onclick="window.location.href='index.html'">
+                        Submit Answer
+                    </button>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

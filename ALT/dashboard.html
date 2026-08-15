@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PyExam Pro - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffdbce",
+                      "primary": "#00288e",
+                      "on-secondary-fixed": "#001a42",
+                      "surface-dim": "#d9dadc",
+                      "background": "#f8f9fb",
+                      "surface-container-highest": "#e1e2e4",
+                      "surface-container-high": "#e7e8ea",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#edeef0",
+                      "surface": "#f8f9fb",
+                      "inverse-surface": "#2e3132",
+                      "primary-container": "#1e40af",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#f0f1f3",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "on-surface-variant": "#444653",
+                      "on-background": "#191c1e",
+                      "inverse-primary": "#b8c4ff",
+                      "on-primary-fixed-variant": "#173bab",
+                      "tertiary-container": "#872d00",
+                      "surface-container-low": "#f3f4f6",
+                      "on-tertiary-container": "#ffa583",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary": "#0058be",
+                      "secondary-container": "#2170e4",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#3755c3",
+                      "outline": "#757684",
+                      "tertiary": "#611e00",
+                      "on-secondary-container": "#fefcff",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-primary-fixed": "#001453",
+                      "surface-bright": "#f8f9fb",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "outline-variant": "#c4c5d5",
+                      "on-primary-container": "#a8b8ff",
+                      "surface-variant": "#e1e2e4",
+                      "on-tertiary-fixed": "#380d00",
+                      "on-surface": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dde1ff",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#d8e2ff",
+                      "primary-fixed-dim": "#b8c4ff",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "container-max": "1280px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "2xl": "48px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "code-md": ["JetBrains Mono"],
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low docked left-0 h-screen w-64 flex flex-col p-md gap-sm shadow-[1px_0_0_0_#e1e2e4] z-20 flex-shrink-0 hidden md:flex">
+<div class="flex items-center gap-md mb-xl px-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary" onclick="window.location.href='dashboard.html'" style="; cursor: pointer;">ALT-F5</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">ALT-F5</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm hover:bg-surface-container-high transition-all scale-98 duration-200" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all scale-98 duration-200" href="live_exam_monitoring.html">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+<span class="font-label-caps text-label-caps uppercase">Active Exams</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all scale-98 duration-200" href="assign_exams.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps uppercase">Student Directory</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all scale-98 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label-caps text-label-caps uppercase">Gradebook</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all scale-98 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-caps text-label-caps uppercase">Question Bank</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-sm">
+<button class="w-full bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase py-sm px-md rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-sm" onclick="window.location.href='create_exam.html'">
+<span class="material-symbols-outlined">add</span>
+                Create New Exam
+            </button>
+<div class="pt-sm border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all scale-98 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps uppercase">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all scale-98 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps uppercase">System Status</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopNavBar (Mobile mainly, but provides header for desktop) -->
+<header class="bg-surface-container-lowest flex justify-between items-center w-full px-lg py-sm h-16 border-b border-outline-variant shadow-sm z-10">
+<div class="flex items-center gap-md md:hidden">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors active:opacity-80">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">ALT-F5</h1>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">ALT-F5</h1>
+<nav class="flex gap-md">
+<a class="text-primary font-bold border-b-2 border-primary pb-xs font-body-md text-body-md hover:text-primary transition-colors cursor-pointer active:opacity-80" href="dashboard.html">Dashboard</a>
+<a class="text-on-surface-variant pb-xs font-body-md text-body-md hover:text-primary transition-colors cursor-pointer active:opacity-80" href="live_exam_monitoring.html">Exams</a>
+<a class="text-on-surface-variant pb-xs font-body-md text-body-md hover:text-primary transition-colors cursor-pointer active:opacity-80" href="#">Results</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80" data-icon="settings">settings</span>
+<img alt="Student or Faculty Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-sm cursor-pointer" data-alt="A professional headshot of a university professor in a well-lit office, dressed in business casual attire. Soft natural light, high-resolution, evoking authority and approachability in an academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSAX3q-NuFS1IOXoXKvchR3oG34af-NqDwoYNMNDbCfQIziljuChq1O8_zSAXRdVuV_wtNBrF8xG66UCD2NGcZMeL2X_RT1ML54JHx9_ZWoUHIfPEcBC7nXzlXcVfsnrJjKdtgciOwCyOmWyPaTUUUGKR9JJfaQkTNX1Dxrjf99ubYS1nu2YTbBDhiw4NP1JXkYtsgDrXGaPZk_WGCPKV7d5WbIlimD029AawZiq3qYSSn5Kc7cuTwWg"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-lg md:p-2xl bg-surface relative">
+<div class="max-w-container-max mx-auto space-y-xl">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background mb-xs">Welcome back, Dr. Smith</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Here is the status of your upcoming and active examinations.</p>
+</div>
+<button class="hidden md:flex bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase py-sm px-lg rounded-lg hover:opacity-90 transition-opacity items-center gap-sm shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_0_rgba(0,0,0,0.06)]" onclick="window.location.href='create_exam.html'">
+<span class="material-symbols-outlined">add</span>
+                        Create New Exam
+                    </button>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)] flex flex-col gap-sm">
+<span class="text-on-surface-variant font-label-caps text-label-caps uppercase">Active Now</span>
+<span class="font-display-lg text-display-lg text-primary">2</span>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)] flex flex-col gap-sm">
+<span class="text-on-surface-variant font-label-caps text-label-caps uppercase">Upcoming (7 Days)</span>
+<span class="font-display-lg text-display-lg text-on-background">5</span>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)] flex flex-col gap-sm">
+<span class="text-on-surface-variant font-label-caps text-label-caps uppercase">Needs Grading</span>
+<span class="font-display-lg text-display-lg text-error">120</span>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)] flex flex-col gap-sm">
+<span class="text-on-surface-variant font-label-caps text-label-caps uppercase">Total Students</span>
+<span class="font-display-lg text-display-lg text-on-background">450</span>
+</div>
+</div>
+<!-- Exams Grid -->
+<div>
+<div class="flex items-center justify-between mb-md border-b border-outline-variant pb-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-background">Active &amp; Upcoming Exams</h3>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">filter_list</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">grid_view</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Card 1: Active -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_6px_-1px_rgba(30,64,175,0.1)] p-md flex flex-col relative overflow-hidden group hover:shadow-[0_4px_6px_-1px_rgba(30,64,175,0.2)] transition-shadow">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start mb-sm mt-xs">
+<span class="bg-primary-fixed text-on-primary-fixed px-sm py-xs rounded font-label-caps text-label-caps uppercase flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">radio_button_checked</span> Live
+                                </span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-background mb-xs">CS101: Data Structures</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-1">Midterm Examination - Fall 2024</p>
+<div class="space-y-sm bg-surface-container-low p-sm rounded-lg mb-md font-body-sm text-body-sm text-on-surface">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Time:</span>
+<span class="font-code-md text-code-md">09:00 - 11:00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Duration:</span>
+<span class="font-code-md text-code-md">120 mins</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Students:</span>
+<span class="font-code-md text-code-md">145 / 150</span>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps uppercase py-sm rounded hover:opacity-90 transition-opacity" onclick="window.location.href='live_exam_monitoring.html'">Monitor Exam</button>
+</div>
+<!-- Card 2: Upcoming -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)] p-md flex flex-col hover:border-outline transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="bg-surface-container-high text-on-surface px-sm py-xs rounded font-label-caps text-label-caps uppercase flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Upcoming
+                                </span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-background mb-xs">CS202: Algorithms</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-1">Quiz 3 - Dynamic Programming</p>
+<div class="space-y-sm bg-surface-container-low p-sm rounded-lg mb-md font-body-sm text-body-sm text-on-surface">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Starts:</span>
+<span class="font-code-md text-code-md">Tomorrow, 14:00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Duration:</span>
+<span class="font-code-md text-code-md">45 mins</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Assigned:</span>
+<span class="font-code-md text-code-md">80</span>
+</div>
+</div>
+<button class="w-full border border-outline text-on-surface font-label-caps text-label-caps uppercase py-sm rounded hover:bg-surface-container-low transition-colors">Edit Details</button>
+</div>
+<!-- Card 3: Needs Grading -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_1px_3px_0_rgba(0,0,0,0.1)] p-md flex flex-col hover:border-outline transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-sm py-xs rounded font-label-caps text-label-caps uppercase flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span> Needs Grading
+                                </span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-background mb-xs">CS105: Python Basics</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-1">Final Project Review</p>
+<div class="space-y-sm bg-surface-container-low p-sm rounded-lg mb-md font-body-sm text-body-sm text-on-surface">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Ended:</span>
+<span class="font-code-md text-code-md">Oct 24, 18:00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Pending:</span>
+<span class="font-code-md text-code-md">42 submissions</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Deadline:</span>
+<span class="font-code-md text-code-md text-error">Oct 28</span>
+</div>
+</div>
+<button class="w-full bg-surface-container-highest text-on-surface font-label-caps text-label-caps uppercase py-sm rounded hover:bg-outline-variant transition-colors">Start Grading</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

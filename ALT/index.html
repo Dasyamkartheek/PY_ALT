@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PyExam Pro - Secure Login</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdbce",
+                    "primary": "#00288e",
+                    "on-secondary-fixed": "#001a42",
+                    "surface-dim": "#d9dadc",
+                    "background": "#f8f9fb",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#edeef0",
+                    "surface": "#f8f9fb",
+                    "inverse-surface": "#2e3132",
+                    "primary-container": "#1e40af",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "on-surface-variant": "#444653",
+                    "on-background": "#191c1e",
+                    "inverse-primary": "#b8c4ff",
+                    "on-primary-fixed-variant": "#173bab",
+                    "tertiary-container": "#872d00",
+                    "surface-container-low": "#f3f4f6",
+                    "on-tertiary-container": "#ffa583",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#0058be",
+                    "secondary-container": "#2170e4",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#3755c3",
+                    "outline": "#757684",
+                    "tertiary": "#611e00",
+                    "on-secondary-container": "#fefcff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-primary-fixed": "#001453",
+                    "surface-bright": "#f8f9fb",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "outline-variant": "#c4c5d5",
+                    "on-primary-container": "#a8b8ff",
+                    "surface-variant": "#e1e2e4",
+                    "on-tertiary-fixed": "#380d00",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#dde1ff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#d8e2ff",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "container-max": "1280px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "2xl": "48px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "code-md": ["JetBrains Mono"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-sm text-body-sm min-h-screen flex antialiased">
+<!-- Left Side: Visual / Brand / Illustration -->
+<!-- Displayed on medium screens and up. Suppressed on mobile to prioritize form. -->
+<div class="hidden md:flex flex-col w-1/2 relative bg-primary overflow-hidden items-center justify-center p-2xl">
+<!-- Abstract Academic Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center opacity-90 mix-blend-multiply" data-alt="A sophisticated, abstract 3D geometric composition featuring floating translucent architectural blocks and interconnected network lines against a deep, pure university blue (#00288e) background. The aesthetic is clean, academic, and technologically advanced, representing computer science logic and secure data processing. Lighting is cinematic and focused, creating a sense of professional authority, institutional trust, and calm concentration." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcDQUIOdf2z0KClNxVrO8SUzJhK60dVSk0nePsXGSguwS0vlNyfds50weI8L0hwvczFW2umkcb940lm4K4sTclk3A6S-wFECPVDZvRUHW0nR3Y55Y6_Y378yt5pDQte2KuK44S2L3rZEW9tjarNVfwf3AhMQtzZo1zGtZbHlUhec08LRYcw30-s3trgYggFu7LJViQE7Yt1R1ltqE7XIHUSUKvDRWMDXBMoINCfl3PtTKIa3Ag3zmDtQ");'>
+</div>
+<!-- Subtle Pattern Overlay for texture -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+<!-- Brand Content -->
+<div class="relative z-10 flex flex-col items-center text-center max-w-lg">
+<div class="w-20 h-20 bg-white rounded-lg flex items-center justify-center mb-lg shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"><img alt="ALT-F5 Logo" class="w-full h-full object-contain p-base" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYB01oVHjkppp7TU8GrZLm6kdEHpIkyWiuOoeUSEgbf4xacPKHTVfj6ub28A_PCE6gkZj063owWhibI5iYnsBV298pHffUWjd5wxdVbsJNryu7jgvwl7Fmp3TRI450KKpYoRoreqdTqfnLLWnBB7QjFWHD0O9bmZ2dsWjERytYzecxu377tvrFfRWB30ZeVxea_nCdkuumgWXI7lM0Nsi_sEs2Lm3znqe_dU7PmGA77Ee5S2rGcifr_w"/></div>
+<h1 class="font-display-lg text-display-lg text-on-primary mb-md">ALT-F5</h1>
+<p class="font-body-lg text-body-lg text-on-primary/90 font-light tracking-wide">DO PROGRAMS LIKE NEVER BEFORE AND LEARN LIKE EVER BEFORE</p>
+</div>
+</div>
+<!-- Right Side: Login Form Canvas -->
+<!-- Taking full width on mobile, half on desktop. -->
+<div class="flex-1 flex items-center justify-center bg-surface-container-lowest px-lg py-2xl sm:px-2xl relative">
+<!-- Form Container -->
+<div class="w-full max-w-[420px] flex flex-col">
+<!-- Mobile Brand Header (Hidden on Desktop where the big left side handles it) -->
+<div class="md:hidden flex items-center gap-sm mb-xl">
+<div class="w-10 h-10 bg-primary rounded flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px] text-on-primary" style="font-variation-settings: 'FILL' 1;">
+                        terminal
+                    </span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary">ALT-F5</span>
+</div>
+<!-- Header -->
+<div class="mb-xl">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-sm">Secure Portal Login</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please authenticate to access your examination environment.</p>
+</div>
+<!-- Role Toggle -->
+<div class="flex p-base bg-surface-container-low rounded-lg mb-xl shadow-inner">
+<button class="flex-1 py-sm font-label-caps text-label-caps text-center rounded bg-surface-container-lowest text-primary shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] transition-all duration-200" id="role-student" type="button">
+                    Student
+                </button>
+<button class="flex-1 py-sm font-label-caps text-label-caps text-center rounded text-on-surface-variant hover:text-on-surface transition-all duration-200" id="role-teacher" type="button">
+                    Teacher / Admin
+                </button>
+</div>
+<!-- Login Form -->
+<form action="#" class="flex flex-col gap-lg" method="POST">
+<!-- Input Group: Identifier -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface" for="identifier">Roll Number / Institutional Email</label>
+<div class="relative flex items-center">
+<div class="absolute left-md text-outline flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<input class="w-full pl-[48px] pr-md py-sm bg-surface-container-lowest border border-outline-variant rounded focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md text-on-surface placeholder:text-outline-variant outline-none" id="identifier" name="identifier" placeholder="e.g. CS2023-045" type="text"/>
+</div>
+</div>
+<!-- Input Group: Password -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface" for="password">Secure Password</label>
+<a class="font-label-caps text-label-caps text-primary hover:underline hover:text-primary-container transition-colors" href="#">Recover Access</a>
+</div>
+<div class="relative flex items-center">
+<div class="absolute left-md text-outline flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="w-full pl-[48px] pr-md py-sm bg-surface-container-lowest border border-outline-variant rounded focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-code-md text-code-md text-on-surface placeholder:text-outline-variant outline-none tracking-widest" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-md text-outline hover:text-on-surface-variant transition-colors flex items-center focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Submit Action -->
+<div class="pt-sm">
+<button class="w-full flex items-center justify-center gap-sm bg-primary text-on-primary py-[12px] px-lg rounded font-label-caps text-label-caps hover:bg-primary-container hover:shadow-md transition-all active:scale-[0.98] outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
+<span class="material-symbols-outlined text-[18px]">login</span>
+                        Authenticate &amp; Enter
+                    </button>
+</div>
+<!-- System Status / Security Notice -->
+<div class="mt-xl pt-lg border-t border-surface-container-highest flex items-start gap-sm text-outline">
+<span class="material-symbols-outlined text-[16px] mt-[2px]">verified_user</span>
+<p class="font-body-sm text-body-sm text-[12px] leading-[18px]">
+                        Session is end-to-end encrypted. Academic integrity protocols are actively monitoring this environment. Unauthorized access is strictly prohibited.
+                    </p>
+</div>
+</form>
+</div>
+</div>
+<script>
+            document.addEventListener('DOMContentLoaded', () => {
+                let activeRole = 'student';
+                const studentBtn = document.getElementById('role-student');
+                const teacherBtn = document.getElementById('role-teacher');
+                
+                if (studentBtn && teacherBtn) {
+                    studentBtn.addEventListener('click', () => {
+                        activeRole = 'student';
+                        studentBtn.className = 'flex-1 py-sm font-label-caps text-label-caps text-center rounded bg-surface-container-lowest text-primary shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] transition-all duration-200';
+                        teacherBtn.className = 'flex-1 py-sm font-label-caps text-label-caps text-center rounded text-on-surface-variant hover:text-on-surface transition-all duration-200';
+                    });
+                    
+                    teacherBtn.addEventListener('click', () => {
+                        activeRole = 'teacher';
+                        teacherBtn.className = 'flex-1 py-sm font-label-caps text-label-caps text-center rounded bg-surface-container-lowest text-primary shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] transition-all duration-200';
+                        studentBtn.className = 'flex-1 py-sm font-label-caps text-label-caps text-center rounded text-on-surface-variant hover:text-on-surface transition-all duration-200';
+                    });
+                }
+                
+                const loginForm = document.querySelector('form');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (activeRole === 'student') {
+                            window.location.href = 'coding_exam.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    });
+                }
+            });
+        </script></body></html>
